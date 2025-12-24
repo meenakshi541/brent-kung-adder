@@ -1,0 +1,19 @@
+# Vivado generated files
+*.jou
+*.log
+*.str
+*.zip
+*.pb
+*.rpt
+
+/.Xil
+*.xpr
+*.runs
+*.cache
+*.sim
+*.hw
+*.ip_user_files
+
+# OS files
+Thumbs.db
+.DS_Store
