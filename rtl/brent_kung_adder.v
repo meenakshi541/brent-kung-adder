@@ -1,4 +1,4 @@
-// brent_kung_8.v
+ghbours// brent_kung_8.v
 // 8-bit parallel-prefix adder (Brent-Kung style / log-stage prefix).
 `timescale 1ns/1ps
 
@@ -18,41 +18,25 @@ module brent_kung_8 (
     
   
 
-    // number of stages L = ceil(log2(8)) = 3
-    localparam L = 3;
-
-    // store G_stage[s][i] and P_stage[s][i] for s = 0..L
-    // stage 0 = originass (g,p)
-    wire [7:0] G_stage [0:L];
-    wire [7:0] P_stage [0:L];
-
-    // stage 0 assign
+    //combine neighbours
+    wire [7:0]g1,p1;
+   genvar i;
     generate
-        for (i = 0; i < 8; i = i + 1) begin : st0
-            assign G_stage[0][i] = g[i];
-            assign P_stage[0][i] = p[i];
-        end
-    endgenerate
-
-    // compute stages s = 1..L
-    // at stage s, distance d = 2^(s-1)
-    genvar s;
-    generate
-        for (s = 1; s <= L; s = s + 1) begin : stages
-            localparam integer d = (1 << (s-1));
-            for (i = 0; i < 8; i = i + 1) begin : bits
-                if (i >= d) begin
-                    // combine node (i) with (i-d)
-                    assign G_stage[s][i] = G_stage[s-1][i] | (P_stage[s-1][i] & G_stage[s-1][i-d]);
-                    assign P_stage[s][i] = P_stage[s-1][i] & P_stage[s-1][i-d];
-                end else begin
-                    // pass through
-                    assign G_stage[s][i] = G_stage[s-1][i];
-                    assign P_stage[s][i] = P_stage[s-1][i];
-                end
+        for(i=0;i<8;i=i+1)begin
+            if(i>=1)begin
+                assign g1[i]=g[i]|(p[i]&g[i-1]);
+                assign p1[i]=p[i]&p[i-1];
             end
+            else begin
+                assign g1[i]=g[i];
+                assign p1[i]=p[i];
+            end 
         end
     endgenerate
+
+   
+
+    //Combining endgenerate
 
     // carry computation:
     // carry[0] = cin
