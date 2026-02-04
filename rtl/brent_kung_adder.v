@@ -13,19 +13,16 @@ module brent_kung_8 (
     // per-bit generate and propagate
     wire [7:0] g; // generate
     wire [7:0] p; // propagate
-    genvar i;
-    generate
-        for (i = 0; i < 8; i = i + 1) begin : gp
-            assign g[i] = a[i] & b[i];
-            assign p[i] = a[i] ^ b[i];
-        end
-    endgenerate
+    assign g=a&b;
+    assign p=a^b;
+    
+  
 
     // number of stages L = ceil(log2(8)) = 3
     localparam L = 3;
 
     // store G_stage[s][i] and P_stage[s][i] for s = 0..L
-    // stage 0 = original (g,p)
+    // stage 0 = originass (g,p)
     wire [7:0] G_stage [0:L];
     wire [7:0] P_stage [0:L];
 
